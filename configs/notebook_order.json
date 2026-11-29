@@ -1,0 +1,37 @@
+{
+  "execution_order": [
+    "01_setup/01_environment.ipynb",
+    "02_data_engineering/02_dataset.ipynb",
+    "02_data_engineering/03_annotation.ipynb",
+    "03_retrieval/04_hybrid_retrieval.ipynb",
+    "08_tests/17_target_positivity_audit.ipynb",
+    "04_shared/baseline_utils.ipynb",
+    "04_shared/generation_metrics.ipynb",
+    "05_baselines/05a_bm25_rag.ipynb",
+    "05_baselines/05b_dense_rag.ipynb",
+    "05_baselines/05c_hybrid_rag.ipynb",
+    "05_baselines/05d_source_diverse_rag.ipynb",
+    "05_baselines/05e_mmr_rag.ipynb",
+    "06_proposed/architecture/06_scee.ipynb",
+    "06_proposed/architecture/07_dsecn.ipynb",
+    "06_proposed/architecture/08_counterfactual.ipynb",
+    "06_proposed/architecture/09_rgrn.ipynb",
+    "06_proposed/training/10_training.ipynb",
+    "06_proposed/inference/10b_proposed_sfr_rag.ipynb",
+    "07_experiments/11a_source_failure.ipynb",
+    "07_experiments/11b_ablation_study.ipynb",
+    "07_experiments/11e_scorer_evaluation.ipynb",
+    "07_experiments/11c_model_comparison.ipynb",
+    "07_experiments/12_statistical_analysis.ipynb",
+    "08_tests/13_component_tests.ipynb",
+    "08_tests/15_scientific_validation.ipynb",
+    "08_tests/14_pipeline_validation.ipynb"
+  ],
+  "notes": "Main 26 notebooks; optional 3 after main. 17 is a gate (after retrieval, before training). 05e (MMR) and 11e (scorer evaluation, after 11b) were added for the DARE-RAG conference design. Ablations run are set by trained_ablations / eval_ablations in configs/research.json. 12b aggregates seeds; run it once after all seed runs, without SFR_SEED.",
+  "optional_order": [
+    "07_experiments/12b_seed_aggregation.ipynb",
+    "06_proposed/orchestration/10c_langgraph_workflow.ipynb",
+    "07_experiments/11d_lightweight_comparison.ipynb",
+    "08_tests/16_orchestration_validation.ipynb"
+  ]
+}

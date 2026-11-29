@@ -1,0 +1,146 @@
+# =========================================================
+# DARE-RAG (SFR-RAG V4.1 code base) — .gitignore
+# Keeps code, configs, docs (.md) and notebooks in Git.
+# Ignores data, run outputs, models, secrets and office files.
+# =========================================================
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.eggs/
+build/
+dist/
+pip-wheel-metadata/
+*.spec
+data/
+docs/
+
+# ---------- Virtual environments (uv / venv / conda) ----------
+.venv/
+venv/
+env/
+ENV/
+.conda/
+# uv.lock and .python-version are kept on purpose (reproducibility)
+
+# ---------- Secrets and local settings ----------
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets/
+credentials*.json
+
+# ---------- Jupyter ----------
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+.jupyter/
+profile_default/
+ipython_config.py
+# Notebook outputs are not ignored here. Clear outputs before committing
+# (e.g. nbstripout) if you do not want results stored in Git.
+
+# ---------- Data (downloaded or generated) ----------
+data/raw/*
+!data/raw/.gitkeep
+data/processed/
+data/annotations/
+data/cache/
+*.parquet
+*.arrow
+*.jsonl
+*.csv.gz
+
+# ---------- Run outputs (all modes and seeds) ----------
+runs/*
+!runs/.gitkeep
+outputs/
+results/
+aggregate/
+figures/
+logs/
+*.log
+wandb/
+mlruns/
+lightning_logs/
+
+# ---------- Models, checkpoints, indexes, embeddings ----------
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.onnx
+*.faiss
+*.index
+*.npy
+*.npz
+.cache/
+hf_cache/
+huggingface/
+models/
+checkpoints/
+
+# ---------- Office and document files ----------
+*.docx
+*.doc
+*.dotx
+*.xlsx
+*.xls
+*.xlsm
+*.pptx
+*.ppt
+*.pdf
+~$*
+*.tmp
+# Diagrams: remove the next lines if you want to version them
+*.drawio
+*.drawio.bkp
+*.drawio.dtmp
+*.png
+*.jpg
+*.jpeg
+*.svg
+
+# ---------- Archives ----------
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+
+# ---------- Testing and tooling caches ----------
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.dmypy.json
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+
+# ---------- IDEs and editors ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+*.sublime-workspace
+
+# ---------- OS files ----------
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/

@@ -1,0 +1,35 @@
+{
+  "mode": "smoke",
+  "seed": 42,
+  "embedding_model": "BAAI/bge-m3",
+  "generator_model": "google/flan-t5-base",
+  "candidate_pool": 40,
+  "evidence_budget": 6,
+  "initial_budget": 3,
+  "chunk_words": 180,
+  "chunk_overlap": 40,
+  "hidden": 64,
+  "epochs": 5,
+  "learning_rate": 0.001,
+  "resilience_threshold": 0.6,
+  "loss_weights": [
+    1.0,
+    1.0,
+    0.5,
+    0.25
+  ],
+  "dataset_revision": "71ac0d0bd1f951d2d6b70311f7d2ae404e1ffa82",
+  "bootstrap_iterations": 2000,
+  "permutation_iterations": 999,
+  "dependency_supervision": "proxy",
+  "mmr_lambda": 0.7,
+  "trained_ablations": [
+    "no_counterfactual"
+  ],
+  "eval_ablations": [
+    "no_counterfactual",
+    "support_greedy",
+    "no_adaptive"
+  ],
+  "scorer_eval_bootstrap": 1000
+}
