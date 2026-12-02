@@ -1,5 +1,5 @@
 {
-  "mode": "smoke",
+  "mode": "research",
   "seed": 42,
   "embedding_model": "BAAI/bge-m3",
   "generator_model": "google/flan-t5-base",

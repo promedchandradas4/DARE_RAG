@@ -1,0 +1,86 @@
+{
+  "label": "graded fact coverage (v2)",
+  "settings": {
+    "own_fact_recall": 0.6,
+    "alt_fact_recall": 0.7,
+    "alt_credit": 0.5,
+    "min_fact_tokens": 3
+  },
+  "by_split": {
+    "full_old": {
+      "test": 0.2596,
+      "train": 0.2858,
+      "val": 0.2959
+    },
+    "full_graded": {
+      "test": 0.4669,
+      "train": 0.4737,
+      "val": 0.4829
+    },
+    "goldmask_positive_old": {
+      "test": 0.0,
+      "train": 0.0,
+      "val": 0.0
+    },
+    "goldmask_positive_graded": {
+      "test": 0.2856,
+      "train": 0.2883,
+      "val": 0.3021
+    },
+    "worst_positive_old": {
+      "test": 0.0,
+      "train": 0.0,
+      "val": 0.0
+    },
+    "worst_positive_graded": {
+      "test": 0.1976,
+      "train": 0.2009,
+      "val": 0.2041
+    },
+    "uses_silver_alternative": {
+      "test": 0.0944,
+      "train": 0.0748,
+      "val": 0.074
+    }
+  },
+  "by_type_train": {
+    "full_old": {
+      "comparison_query": 0.414,
+      "inference_query": 0.1349,
+      "temporal_query": 0.3088
+    },
+    "full_graded": {
+      "comparison_query": 0.5705,
+      "inference_query": 0.4102,
+      "temporal_query": 0.4203
+    },
+    "goldmask_positive_old": {
+      "comparison_query": 0.0,
+      "inference_query": 0.0,
+      "temporal_query": 0.0
+    },
+    "goldmask_positive_graded": {
+      "comparison_query": 0.3076,
+      "inference_query": 0.3372,
+      "temporal_query": 0.1885
+    },
+    "worst_positive_old": {
+      "comparison_query": 0.0,
+      "inference_query": 0.0,
+      "temporal_query": 0.0
+    },
+    "worst_positive_graded": {
+      "comparison_query": 0.2404,
+      "inference_query": 0.2137,
+      "temporal_query": 0.125
+    },
+    "uses_silver_alternative": {
+      "comparison_query": 0.0467,
+      "inference_query": 0.1103,
+      "temporal_query": 0.0662
+    }
+  },
+  "silver_pairs_in_pools": 1066,
+  "silver_pairs_other_source": 613,
+  "note": "Old = original 0/1 complete(); graded = mean fact credit. Silver alternatives are automatic, not reviewed."
+}

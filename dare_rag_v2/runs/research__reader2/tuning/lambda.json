@@ -1,0 +1,41 @@
+{
+  "lambda": 0.1,
+  "initial": 3,
+  "pool": 40,
+  "per_source": 2,
+  "source_pool": 100,
+  "metric": "recall+em",
+  "split": "val",
+  "grid": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "selection_grid": {
+    "per_source": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "source_pool": [
+      40,
+      100
+    ],
+    "initial": [
+      2,
+      3
+    ],
+    "pool": [
+      40,
+      80
+    ]
+  },
+  "val_scenarios": 1029,
+  "em_val_scenarios": 402,
+  "recall_score": 0.7724867724867726,
+  "em_score": 0.6216539440203562
+}

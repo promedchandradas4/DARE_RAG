@@ -1,0 +1,157 @@
+{
+  "mode": "research",
+  "device": "cpu",
+  "python": "3.12.10 (main, May 30 2025, 05:39:07) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "torch": "2.15.0",
+    "transformers": "5.24.1",
+    "nbformat": "5.10.4",
+    "tqdm": "4.67.3",
+    "matplotlib": "3.11.2"
+  },
+  "root": "d:\\DARE_RAG",
+  "src": "d:\\DARE_RAG\\runs\\research",
+  "out": "D:\\DARE_RAG\\dare_rag_v2\\runs\\research__reader2",
+  "training_seed": 42,
+  "src_training_seed": 42,
+  "generator_model": "google/flan-t5-base",
+  "generator_backend": "local",
+  "reader": "v2",
+  "same_generator_as_src": false,
+  "baselines_reusable": {
+    "bm25": false,
+    "dense": false,
+    "hybrid": false,
+    "source_diverse": false,
+    "mmr": false
+  },
+  "v1_checkpoint_reusable": true,
+  "v1_predictions_reusable": false,
+  "config": {
+    "mode": "research",
+    "seed": 42,
+    "embedding_model": "BAAI/bge-m3",
+    "generator_model": "google/flan-t5-base",
+    "candidate_pool": 40,
+    "evidence_budget": 6,
+    "initial_budget": 3,
+    "chunk_words": 180,
+    "chunk_overlap": 40,
+    "hidden": 64,
+    "epochs": 5,
+    "learning_rate": 0.001,
+    "resilience_threshold": 0.6,
+    "loss_weights": [
+      1.0,
+      1.0,
+      0.5,
+      0.25
+    ],
+    "dataset_revision": "71ac0d0bd1f951d2d6b70311f7d2ae404e1ffa82",
+    "bootstrap_iterations": 2000,
+    "permutation_iterations": 999,
+    "dependency_supervision": "proxy",
+    "mmr_lambda": 0.7,
+    "trained_ablations": [
+      "no_counterfactual"
+    ],
+    "eval_ablations": [
+      "no_counterfactual",
+      "support_greedy",
+      "no_adaptive"
+    ],
+    "scorer_eval_bootstrap": 1000
+  },
+  "v2_config": {
+    "overrides": {},
+    "source_run": "",
+    "labels": {
+      "own_fact_recall": 0.6,
+      "alt_fact_recall": 0.7,
+      "alt_credit": 0.5,
+      "min_fact_tokens": 3
+    },
+    "loss_weights": [
+      1.0,
+      1.0,
+      0.5,
+      0.25
+    ],
+    "train_no_counterfactual": true,
+    "lambda_grid": [
+      0.0,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "tune_metric": "recall+em",
+    "tune_em_max_queries": 150,
+    "reuse_source_predictions": true,
+    "prefill_answer_cache": true,
+    "recompute": false,
+    "_help": "See README_V2.md. overrides replaces keys of the original configs/research.json for v2 only, e.g. {\"generator_model\": \"google/flan-t5-large\"} (then EVERY method, baselines included, is re-run with that generator in its own results folder). generation.mode: \"v2\" = reader v2 for every method (question-aware prompt, relevance evidence cut, Yes/No bias and abstention tau tuned on validation); \"original\" = the original reader (reuses the original predictions). source_run: empty = auto. tune_metric: \"recall+em\" (default: recall picks the shortlist, validation EM with the shared reader decides), \"recall\" (fast, no generator) or \"em\" (slow). selection_grid.per_source: passages per outlet named in the question for the source-aware seed (0 = off).",
+    "generation": {
+      "mode": "v2",
+      "bias_grid": [
+        -4,
+        -3,
+        -2,
+        -1.5,
+        -1,
+        -0.5,
+        0,
+        0.5,
+        1,
+        1.5,
+        2,
+        3,
+        4
+      ],
+      "tau_quantiles": [
+        0.02,
+        0.04,
+        0.06,
+        0.08,
+        0.1,
+        0.12,
+        0.14,
+        0.16,
+        0.18,
+        0.2,
+        0.22,
+        0.24,
+        0.26,
+        0.28,
+        0.3
+      ]
+    },
+    "selection_grid": {
+      "per_source": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source_pool": [
+        40,
+        100
+      ],
+      "initial": [
+        2,
+        3
+      ],
+      "pool": [
+        40,
+        80
+      ]
+    },
+    "reader_tune_max_queries": 100000,
+    "notebook_version": "2026-12-01-r4",
+    "em_shortlist": 3
+  }
+}

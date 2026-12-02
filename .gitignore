@@ -1,5 +1,5 @@
 # =========================================================
-# DARE-RAG (SFR-RAG V4.1 code base) — .gitignore
+# DARE-RAG project — .gitignore
 # Keeps code, configs, docs (.md) and notebooks in Git.
 # Ignores data, run outputs, models, secrets and office files.
 # =========================================================
@@ -18,7 +18,32 @@ pip-wheel-metadata/
 *.spec
 data/
 docs/
+README.md
+week5
+week5/*
+learning
+learning/*
 
+_backup_notebooks_2026-11-30
+_backup_notebooks_2026-11-30_v2_before_code_restyle
+REORGANIZATION_REPORT.md
+
+_backup_notebooks_2026-11-30_v3_before_utf8_fix
+_backup_configs_2026-11-30
+dare_rag_kaggle
+dare_rag_mps
+.env.example
+
+
+
+this v2 version rename to v2.1 and make sure everything name v2.1 including saving option, eveything , essential all 
+
+
+_backup_dare_rag_v2_2026-12-01_r3
+_backup_dare_rag_v2_2026-12-01_before_replace
+_backup_dare_rag_v2_2026-12-01
+
+.python-version
 # ---------- Virtual environments (uv / venv / conda) ----------
 .venv/
 venv/

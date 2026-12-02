@@ -1,0 +1,9 @@
+{
+  "bias": 1,
+  "tau": 0.5344041633605957,
+  "source_tags": false,
+  "split": "val",
+  "evidence": "hybrid top-6, clean",
+  "val_queries": 383,
+  "note": "Tuned on validation EM only; applied to every method."
+}
