@@ -1,104 +1,44 @@
-# =========================================================
-# DARE-RAG project — .gitignore
-# Keeps code, configs, docs (.md) and notebooks in Git.
-# Ignores data, run outputs, models, secrets and office files.
-# =========================================================
-
-# ---------- Python ----------
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-*.egg
-*.egg-info/
-.eggs/
-build/
-dist/
-pip-wheel-metadata/
-*.spec
-data/
-docs/
-README.md
-week5
-week5/*
-learning
-learning/*
-
-_backup_notebooks_2026-11-30
-_backup_notebooks_2026-11-30_v2_before_code_restyle
-REORGANIZATION_REPORT.md
-
-_backup_notebooks_2026-11-30_v3_before_utf8_fix
-_backup_configs_2026-11-30
-dare_rag_kaggle
-dare_rag_mps
-.env.example
-
-
-
-this v2 version rename to v2.1 and make sure everything name v2.1 including saving option, eveything , essential all 
-
-
-_backup_dare_rag_v2_2026-12-01_r3
-_backup_dare_rag_v2_2026-12-01_before_replace
-_backup_dare_rag_v2_2026-12-01
-
-.python-version
-# ---------- Virtual environments (uv / venv / conda) ----------
-.venv/
-venv/
-env/
-ENV/
-.conda/
-# uv.lock and .python-version are kept on purpose (reproducibility)
-
-# ---------- Secrets and local settings ----------
+# Secrets and local settings
 .env
 .env.*
 !.env.example
-*.key
-*.pem
-secrets/
-credentials*.json
+.vscode/settings.json
 
-# ---------- Jupyter ----------
+# Virtual environments and Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter
 .ipynb_checkpoints/
-*/.ipynb_checkpoints/*
-.jupyter/
-profile_default/
-ipython_config.py
-# Notebook outputs are not ignored here. Clear outputs before committing
-# (e.g. nbstripout) if you do not want results stored in Git.
 
-# ---------- Data (downloaded or generated) ----------
-data/raw/*
-!data/raw/.gitkeep
-data/processed/
-data/annotations/
-data/cache/
-*.parquet
-*.arrow
-*.jsonl
-*.csv.gz
+# OS metadata
+.DS_Store
+._*
+__MACOSX/
+Thumbs.db
+Desktop.ini
 
-# ---------- Run outputs (all modes and seeds) ----------
-runs/*
-!runs/.gitkeep
-outputs/
-results/
-aggregate/
-figures/
-logs/
-*.log
-wandb/
-mlruns/
-lightning_logs/
+# Downloaded datasets and generated run artifacts
+/data/raw/*
+!/data/raw/.gitkeep
+/data/processed/
+/runs/*
+!/runs/.gitkeep
 
-# ---------- Models, checkpoints, indexes, embeddings ----------
+# Model artifacts and local caches
 *.pt
 *.pth
 *.ckpt
-*.bin
 *.safetensors
 *.onnx
 *.faiss
@@ -108,64 +48,14 @@ lightning_logs/
 .cache/
 hf_cache/
 huggingface/
-models/
-checkpoints/
+/models/
+/checkpoints/
 
-# ---------- Office and document files ----------
-*.docx
-*.doc
-*.dotx
-*.xlsx
-*.xls
-*.xlsm
-*.pptx
-*.ppt
-*.pdf
-~$*
-*.tmp
-# Diagrams: remove the next lines if you want to version them
-*.drawio
-*.drawio.bkp
-*.drawio.dtmp
-*.png
-*.jpg
-*.jpeg
-*.svg
-
-# ---------- Archives ----------
-*.zip
-*.tar
-*.tar.gz
-*.tgz
-*.7z
-*.rar
-
-# ---------- Testing and tooling caches ----------
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.dmypy.json
-.coverage
-.coverage.*
-htmlcov/
-.tox/
-.nox/
-.hypothesis/
-
-# ---------- IDEs and editors ----------
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-.project
-.settings/
-*.sublime-workspace
-
-# ---------- OS files ----------
-.DS_Store
-._*
-Thumbs.db
-ehthumbs.db
-Desktop.ini
-$RECYCLE.BIN/
+# Experiment trackers and logs
+wandb/
+mlruns/
+lightning_logs/
+*.log
+docs
+runs
+data

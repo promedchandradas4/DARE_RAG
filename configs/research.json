@@ -9,14 +9,15 @@
   "chunk_words": 180,
   "chunk_overlap": 40,
   "hidden": 64,
-  "epochs": 5,
+  "epochs": 10,
   "learning_rate": 0.001,
   "resilience_threshold": 0.6,
   "loss_weights": [
     1.0,
     1.0,
     0.5,
-    0.25
+    0.25,
+    1.0
   ],
   "dataset_revision": "71ac0d0bd1f951d2d6b70311f7d2ae404e1ffa82",
   "bootstrap_iterations": 2000,
@@ -24,12 +25,97 @@
   "dependency_supervision": "proxy",
   "mmr_lambda": 0.7,
   "trained_ablations": [
-    "no_counterfactual"
+    "no_counterfactual",
+    "no_features",
+    "no_source"
   ],
   "eval_ablations": [
     "no_counterfactual",
+    "no_features",
+    "no_source",
     "support_greedy",
-    "no_adaptive"
+    "resilience_only",
+    "no_utility",
+    "no_source_seed",
+    "no_adaptive",
+    "order_selection"
   ],
-  "scorer_eval_bootstrap": 1000
+  "scorer_eval_bootstrap": 1000,
+  "labels": {
+    "own_fact_recall": 0.6,
+    "alt_fact_recall": 0.7,
+    "alt_credit": 0.5,
+    "min_fact_tokens": 3
+  },
+  "generation": {
+    "bias_grid": [
+      -4,
+      -3,
+      -2,
+      -1.5,
+      -1,
+      -0.5,
+      0,
+      0.5,
+      1,
+      1.5,
+      2,
+      3,
+      4
+    ],
+    "tau_quantiles": [
+      0.02,
+      0.04,
+      0.06,
+      0.08,
+      0.1,
+      0.12,
+      0.14,
+      0.16,
+      0.18,
+      0.2,
+      0.22,
+      0.24,
+      0.26,
+      0.28,
+      0.3
+    ],
+    "max_new_tokens": null
+  },
+  "selection_grid": {
+    "per_source": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "source_pool": [
+      40,
+      100
+    ],
+    "gamma": [
+      0,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "lam": [
+      0,
+      0.1,
+      0.25,
+      0.5
+    ],
+    "initial": [
+      1,
+      2,
+      3
+    ],
+    "pool": [
+      40,
+      80
+    ],
+    "em_shortlist": 3,
+    "em_max_queries": 150,
+    "em_val_floor": 0.0
+  }
 }
